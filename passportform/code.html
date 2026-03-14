@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>passport form</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <form>
+            <h2>Passport Form</h2>
+            <fieldset>
+                <legend>Personal Details</legend>
+                <label>Full Name</label>
+                <input type="text" required autofocus placeholder="enter full name">
+                <br>
+
+                <label>Date of Birth</label>
+                <input type="date">
+                <br>
+
+                 <label>Gender</label>
+                <input type="checkbox">Female
+                <input type="checkbox">Male
+                <input type="checkbox">Others
+                <br>
+
+                <label>Martial Status</label>
+                <select required>
+                    <option name="">select</option>
+                    <option>Married</option>
+                    <option>Single</option>
+                    <option>Divorced</option>
+                    <option>Widow</option>
+                </select>
+            </fieldset>
+
+            <fieldset>
+                <legend>Contact Details</legend>
+                <label>E-Mail</label>
+                <input type="email" required autofocus placeholder="enter email">
+                <br>
+
+                <label>Mobile Number</label>
+                <input type="tel" patern="[0-9][10]" required autofocus placeholder="enter mobile number">
+                <br>
+
+                <label>Address</label>
+                <textarea rows="5"></textarea>
+            </fieldset>
+            <fieldset>
+                <legend>passport Details</legend>
+                <label>Type of Application</label>
+                <input type="checkbox">New passport
+                <input type="checkbox">Reissue
+                <br>
+
+                <label>Passport Booklet Type</label>
+                <input type="checkbox">36 pages
+                <input type="checkbox">60 pages
+                <br>
+
+                <label>Upload Proof</label>
+                <input type="file">
+
+            </fieldset>
+            <fieldset>
+                <legend>Declaration</legend>
+                <input type="checkbox">I hereby declare that the information fiven is true.
+            </fieldset>
+            
+            <button>Submit</button>
+            <button>Reset</button>
+        </form>
+    </body>
+</html>

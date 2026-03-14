@@ -1,0 +1,39 @@
+.body-background{
+    background-color:rgb(160, 116, 201);
+    text-align: center;
+}
+.header {
+    background-color: #7d76d6;
+    padding: 25px;
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 40px;
+}
+
+.full{
+    display: grid;
+    grid-template-columns: 50% 50%;
+    gap: 20px;
+    max-width: 900px
+    
+}
+.card {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 25px;
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+.card button {
+    background-color: #ff6fae;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.card button:hover {
+    background-color: #ff4d9a;
+}

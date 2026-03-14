@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>addmission form</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <form>
+            <h2>Student Admission Form</h2>
+            <fieldset>
+                <legend>Personal Details</legend>
+                <label>Full Name</label>
+                <input type="text" required autofocus placeholder="enter full name">
+
+                <label>E-Mail</label>
+                <input type="email" required autofocus placeholder="enter email">
+
+                <label>Password</label>
+                <input type="password" min="6" required autofocus placeholder="enter password">
+
+                <label>Mobile Number</label>
+                <input type="tel" patern="[0-9][10]" required autofocus placeholder="enter mobile number">
+
+                <label>Date of Birth</label>
+                <input type="date">
+
+                <label>Age</label>
+                <input type="number" min="17" max="60">
+
+            </fieldset>
+            <fieldset>
+                <legend>Academic Details</legend>
+                <label>Course</label>
+                <select required>
+                    <option name="">select</option>
+                    <option>B.Tech</option>
+                    <option>BCA</option>
+                    <option>MBA</option>
+                    <option>Arts</option>
+                </select>
+                
+                <label>Branch</label>
+                <input list="Branch">
+                <datalist type="text" list="Branch">
+                    <option>CSE</option>
+                    <option>ECE</option>
+                    <option>AI&DS</option>
+                    </datalist>
+                    <br>
+
+                <label>percentage</label>
+                <input type="range" min="35" max="100">
+            </fieldset>
+            <fieldset>
+                <legend>Preferences</legend>
+                <label>Gender</label>
+                <input type="radio" name="Gender">Female
+                <input type="radio" name="Gender">Male
+                <input type="radio" name="Gender">Others
+                <br>
+
+                <label>Languages known</label>
+                <input type="checkbox">Telugu
+                <input type="checkbox">Hindi
+                <input type="checkbox">Tamil
+                <input type="checkbox">Marathi
+                <br>
+
+                <label>Submit Documents</label>
+                <input type="file">
+
+                <label>Feedback</label>
+                <textarea rows="5"></textarea>
+                </fieldset>
+                <button>Submit</button>
+                <button>Reset</button>
+        </form>
+    </body>
+</html>

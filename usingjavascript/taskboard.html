@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Task Board</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, blue, skyblue,yellow);
+            text-align: center;
+        }
+
+        .taskCard {
+            display: flex;
+            flex-wrap: wrap;
+            background: linear-gradient(to bottom, green,lightgreen);
+            padding: 10px;
+            margin: 10px auto;
+            width: 300px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px gray;
+        }
+
+        .deleteBtn {
+            background-color:blue;
+            color: white;
+            margin-left: auto;
+            border: none;
+            padding: 5px 10px;
+            margin-top: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Student Task Board</h2>
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <button id="addBtn">Add Task</button>
+
+    <div id="taskContainer"></div>
+<script>
+const taskInput = document.getElementById("taskInput");
+const addBtn = document.getElementById("addBtn");
+const taskContainer = document.getElementById("taskContainer");
+let count = 0;
+
+addBtn.addEventListener("click", function() {
+    let textInput = taskInput.value.trim();
+    if(textInput === ""){
+        alert("Enter a task!😶");
+        return;
+    }
+
+    let taskDiv = document.createElement("div");
+    taskDiv.classList.add("taskCard");
+    taskDiv.textContent = textInput;
+
+    count++;
+    taskDiv.id = "task" + count;
+
+    // Create delete button
+    let deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.classList.add("deleteBtn");
+
+    // Append button to task card
+    taskDiv.appendChild(deleteBtn);
+    taskContainer.appendChild(taskDiv);
+
+    // Clear input
+    taskInput.value = "";
+
+    // Delete task on button click
+    deleteBtn.addEventListener("click", function() {
+        taskDiv.remove();
+    });
+});
+</script>
+</body>
+</html>

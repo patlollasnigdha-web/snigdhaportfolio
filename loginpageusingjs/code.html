@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body{
+        background: linear-gradient(to top,rgb(131, 131, 214),pink);
+        height: 100vh;
+        text-align: center;
+    }
+    h1{
+        text-align: center;
+        padding: 30px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        font-weight: bold;
+        font-size: 40px;
+        color: darkblue;
+    }
+    .form{
+        padding: 5px;
+        display: inline-flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    label{
+        font-weight: bold;
+        font-size: 20px;
+        text-align: left;
+    }
+    input{
+        height: 25px;
+        border-radius: 2px;
+        border: 1px solid lightgray;
+    }
+    .btn{
+        display: flex;
+        flex-direction: row;
+        gap: 50px;
+        padding: 10px;
+        justify-content: center;
+        margin: 10px;
+    }
+    button{
+        width: 60px;
+        height:30px;
+        border-radius: 5px;
+        background-color:rgb(217, 124, 9);
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        font-weight: bold;
+        font-size: 12px;
+        color: white;
+        transition: all 0.3s ease;
+   }
+   button:hover{
+    transform: scale(1.2);
+    box-shadow: 2px 2px 4px gray;
+   }
+    </style>
+</head>
+<body>
+    <h1>Login</h1>
+    <div class = "form">
+    <label>Username</label>
+    <input type="text" id="username">
+    <label>Password</label>
+    <input type="password" id="password">
+    </div>
+    <div class = "btn">
+    <button id="login">Login</button>
+    <button id="cancel">Cancel</button>
+    </div>
+    <p id="message"></p>
+<script>
+    const userName=document.getElementById("username");
+    const Password=document.getElementById("password");
+    const loginbtn=document.getElementById("login");
+    const cancelbtn=document.getElementById("cancel");
+    const resultMessage=document.getElementById("message");
+    let uName="Snigdha";
+    let pass="Snigdha@123";
+    login.onclick = function(){
+        if(username.value==='' && password .value ===''){
+            message.textContent='Enter Usename and Password';
+        }
+        else
+        if(username.value === uname && password.value === pass ) {
+message.textContent="Login Successfull";
+}
+else{
+    message.textContent="Login Failed";
+}
+    }
+</script>
+</body>
+</html> 

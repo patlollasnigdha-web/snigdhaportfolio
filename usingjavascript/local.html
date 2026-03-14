@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Local</title>
+    </head>
+    <body>
+        <script>
+            localStorage.setItem("name","snigdha");
+            localStorage.setItem("id","269");
+            localStorage.setItem("role","student");
+            let person=["xxx",269,"student"];
+            localStorage.setItem("list",person);
+            let student={
+                name : "Sharanya",
+                id:2510030269
+            };
+            localStorage.setItem("student",JSON.stringify(student));
+            localStorage.removeItem("student");
+            localStorage.removeItem("list");
+            localStorage.removeItem("name");
+            localStorage.removeItem("id");
+            localStorage.removeItem("role");
+            
+            let fruits=["apple","orange","banana"];
+            localStorage.setItem("fruitlist",JSON.stringify(fruits))
+            let storedfruits=JSON.parse(localStorage.getItem("fruits"));
+            console.log(storedfruits);
+            
+        </script>
+    </body>
+</html>

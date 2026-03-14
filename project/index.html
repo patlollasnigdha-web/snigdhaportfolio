@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastel Art Marketplace | Mojarto Inspired</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --pastel-pink: #FFD1DC;
+            --pastel-peach: #FFDFD3;
+            --pastel-yellow: #FDFD96;
+            --pastel-green: #B5EAD7;
+            --pastel-blue: #C7CEEA;
+            --pastel-purple: #E2F0CB;
+            --bg-color: #FAF9F6;
+            --text-dark: #2C3E50;
+            --text-light: #7F8C8D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(250, 249, 246, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #d19592;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #d19592;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--pastel-pink);
+            color: var(--text-dark);
+            box-shadow: 0 4px 15px rgba(255, 209, 220, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 209, 220, 0.8);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            background: linear-gradient(135deg, var(--pastel-peach) 0%, var(--pastel-pink) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--pastel-yellow);
+            border-radius: 50%;
+            top: -50px;
+            left: -50px;
+            filter: blur(80px);
+            opacity: 0.6;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--pastel-blue);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -100px;
+            filter: blur(100px);
+            opacity: 0.6;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #3d3b3c;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #5a5a5a;
+        }
+
+        .search-bar {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 30px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .search-bar button {
+            background: var(--pastel-blue);
+            padding: 0 30px;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 80px 0 40px;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        /* MODALS */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--text-dark);
+        }
+
+        .modal h2 {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--pastel-pink);
+        }
+
+        .modal .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* CATEGORIES */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding: 0 5%;
+        }
+
+        .cat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            cursor: pointer;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .cat-card:nth-child(1) {
+            border-bottom: 5px solid var(--pastel-pink);
+        }
+
+        .cat-card:nth-child(2) {
+            border-bottom: 5px solid var(--pastel-blue);
+        }
+
+        .cat-card:nth-child(3) {
+            border-bottom: 5px solid var(--pastel-green);
+        }
+
+        .cat-card:nth-child(4) {
+            border-bottom: 5px solid var(--pastel-peach);
+        }
+
+        .cat-card:nth-child(5) {
+            border-bottom: 5px solid var(--pastel-yellow);
+        }
+
+        .cat-card:nth-child(6) {
+            border-bottom: 5px solid var(--pastel-purple);
+        }
+
+        .cat-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .cat-card:nth-child(1) .cat-icon {
+            background: rgba(255, 209, 220, 0.3);
+        }
+
+        .cat-card:nth-child(2) .cat-icon {
+            background: rgba(199, 206, 234, 0.3);
+        }
+
+        .cat-card:nth-child(3) .cat-icon {
+            background: rgba(181, 234, 215, 0.3);
+        }
+
+        .cat-card:nth-child(4) .cat-icon {
+            background: rgba(255, 223, 211, 0.3);
+        }
+
+        .cat-card:nth-child(5) .cat-icon {
+            background: rgba(253, 253, 150, 0.4);
+        }
+
+        .cat-card:nth-child(6) .cat-icon {
+            background: rgba(226, 240, 203, 0.4);
+        }
+
+        .cat-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .cat-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ARTWORKS GRID */
+        .art-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            flex: 1;
+        }
+
+        .art-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            transition: transform 0.4s ease;
+        }
+
+        .art-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .art-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .art-card:hover .art-img {
+            transform: scale(1.05);
+        }
+
+        .art-info {
+            padding: 20px;
+            position: relative;
+        }
+
+        .art-category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #b5a4a4;
+            margin-bottom: 5px;
+        }
+
+        .art-title {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .art-artist {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .art-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 15px;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .add-cart {
+            background: var(--pastel-green);
+            color: var(--text-dark);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-cart:hover {
+            background: #9bd2be;
+        }
+
+        /* PRICE BANDS */
+        .price-bands {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 0 5%;
+            margin-bottom: 80px;
+        }
+
+        .price-band {
+            padding: 15px 25px;
+            background: white;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .price-band:hover {
+            background: var(--pastel-peach);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 223, 211, 0.4);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #f4ede4;
+            padding: 60px 5% 20px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 30px;
+            height: 2px;
+            background: var(--pastel-pink);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--text-dark);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <a href="#">Mojarto<span style="color:var(--text-dark); font-size:14px;">.style</span></a>
+        </div>
+        <nav class="nav-links">
+            <a href="#">Paintings</a>
+            <a href="#">Sculptures</a>
+            <a href="#">Folk Art</a>
+            <a href="#">Serigraphs</a>
+            <a href="#">Artists</a>
+        </nav>
+        <div class="header-icons">
+            <button class="btn" style="background:var(--pastel-peach);"
+                onclick="document.getElementById('sell-modal').style.display='flex'">Sell Art</button>
+            <button class="btn btn-primary" onclick="document.getElementById('signin-modal').style.display='flex'">Sign
+                In</button>
+            <button class="btn" id="cart-btn" style="background:var(--pastel-blue);"
+                onclick="document.getElementById('cart-modal').style.display='flex'">Cart (0)</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover Original Indian Art</h1>
+            <p>Curated paintings, sculptures, and prints by master and emerging artists around the globe.</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for artists, categories, or artworks...">
+                <button class="btn btn-primary">Explore</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore by Category -->
+    <h2 class="section-title">Explore by Category</h2>
+    <section class="categories">
+        <div class="cat-card" onclick="window.open('category-paintings.html', '_blank')">
+            <div class="cat-icon">🎨</div>
+            <h3>Paintings</h3>
+            <p>10,392 Artworks</p>
+        </div>
+        <div class="cat-card" onclick="window.open('category-paintings.html', '_blank')">
+            <div class="cat-icon">🏺</div>
+            <h3>Sculptures</h3>
+            <p>296 Artworks</p>
+        </div>
+        <div class="cat-card" onclick="window.open('category-paintings.html', '_blank')">
+            <div class="cat-icon">🦚</div>
+            <h3>Folk Art</h3>
+            <p>313 Artworks</p>
+        </div>
+        <div class="cat-card" onclick="window.open('category-paintings.html', '_blank')">
+            <div class="cat-icon">🖼️</div>
+            <h3>Serigraphs</h3>
+            <p>329 Artworks</p>
+        </div>
+        <div class="cat-card" onclick="window.open('category-digital.html', '_blank')">
+            <div class="cat-icon">💻</div>
+            <h3>Digital Art</h3>
+            <p>1,245 Artworks</p>
+        </div>
+        <div class="cat-card" onclick="window.open('category-quilling.html', '_blank')">
+            <div class="cat-icon">📜</div>
+            <h3>Quilling</h3>
+            <p>150 Artworks</p>
+        </div>
+    </section>
+
+    <!-- Featured Artworks -->
+    <h2 class="section-title">Trending Artworks</h2>
+
+    <div
+        style="display: flex; gap: 30px; padding: 0 5%; margin-bottom: 80px; align-items: flex-start; flex-wrap: wrap;">
+        <!-- Sidebar -->
+        <aside
+            style="flex: 0 0 250px; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); position: sticky; top: 100px;">
+            <h3
+                style="margin-bottom: 20px; font-size: 1.2rem; border-bottom: 2px solid var(--pastel-peach); padding-bottom: 10px;">
+                Filter By</h3>
+
+            <div style="margin-bottom: 20px;">
+                <h4 style="font-size: 0.95rem; margin-bottom: 10px; color: var(--text-dark);">Price</h4>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label style="font-size: 0.9rem; color: var(--text-light); cursor: pointer;"><input type="checkbox"
+                            style="accent-color: var(--pastel-pink);"> Under ₹10,000</label>
+                    <label style="font-size: 0.9rem; color: var(--text-light); cursor: pointer;"><input type="checkbox"
+                            style="accent-color: var(--pastel-pink);"> ₹10,000 - ₹50,000</label>
+                    <label style="font-size: 0.9rem; color: var(--text-light); cursor: pointer;"><input type="checkbox"
+                            style="accent-color: var(--pastel-pink);"> ₹50,000 - ₹1,00,000</label>
+                    <label style="font-size: 0.9rem; color: var(--text-light); cursor: pointer;"><input type="checkbox"
+                            style="accent-color: var(--pastel-pink);"> ₹1,00,000+</label>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <h4 style="font-size: 0.95rem; margin-bottom: 10px; color: var(--text-dark);">Artist</h4>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label style="font-size: 0.9rem; color: var(--text-light); cursor: pointer;"><input type="checkbox"
+                            style="accent-color: var(--pastel-blue);"> Ananya Singh</label>
+                    <label style="font-size: 0.9rem; color: var(--text-light); cursor: pointer;"><input type="checkbox"
+                            style="accent-color: var(--pastel-blue);"> Ritu Devi</label>
+                    <label style="font-size: 0.9rem; color: var(--text-light); cursor: pointer;"><input type="checkbox"
+                            style="accent-color: var(--pastel-blue);"> Vikram Sharma</label>
+                    <label style="font-size: 0.9rem; color: var(--text-light); cursor: pointer;"><input type="checkbox"
+                            style="accent-color: var(--pastel-blue);"> Neha Kapoor</label>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <h4 style="font-size: 0.95rem; margin-bottom: 10px; color: var(--text-dark);">Size of the canvas</h4>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label style="font-size: 0.9rem; color: var(--text-light); cursor: pointer;"><input type="checkbox"
+                            style="accent-color: var(--pastel-green);"> Small (up to 12")</label>
+                    <label style="font-size: 0.9rem; color: var(--text-light); cursor: pointer;"><input type="checkbox"
+                            style="accent-color: var(--pastel-green);"> Medium (up to 24")</label>
+                    <label style="font-size: 0.9rem; color: var(--text-light); cursor: pointer;"><input type="checkbox"
+                            style="accent-color: var(--pastel-green);"> Large (up to 36")</label>
+                    <label style="font-size: 0.9rem; color: var(--text-light); cursor: pointer;"><input type="checkbox"
+                            style="accent-color: var(--pastel-green);"> Oversized</label>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; padding: 10px 0;"
+                onclick="alert('Filters Applied!')">Apply</button>
+        </aside>
+
+        <section class="art-grid">
+            <!-- Art 1 -->
+            <div class="art-card">
+                <div style="overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Art" class="art-img">
+                </div>
+                <div class="art-info">
+                    <div class="art-category">Painting • Acrylic</div>
+                    <h3 class="art-title">Serene Whispers</h3>
+                    <p class="art-artist">by Ananya Singh</p>
+                    <div class="art-price-row">
+                        <span class="price">₹ 45,000</span>
+                        <button class="add-cart"
+                            onclick="addToCart('Serene Whispers', 45000, 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">Add
+                            to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Art 2 -->
+            <div class="art-card">
+                <div style="overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Art" class="art-img">
+                </div>
+                <div class="art-info">
+                    <div class="art-category">Folk Art • Madhubani</div>
+                    <h3 class="art-title">Nature's Harmony</h3>
+                    <p class="art-artist">by Ritu Devi</p>
+                    <div class="art-price-row">
+                        <span class="price">₹ 18,500</span>
+                        <button class="add-cart"
+                            onclick="addToCart('Nature\'s Harmony', 18500, 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">Add
+                            to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Art 3 -->
+            <div class="art-card">
+                <div style="overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1578301978693-85fa9c026b47?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Art" class="art-img">
+                </div>
+                <div class="art-info">
+                    <div class="art-category">Painting • Oil on Canvas</div>
+                    <h3 class="art-title">City Lights</h3>
+                    <p class="art-artist">by Vikram Sharma</p>
+                    <div class="art-price-row">
+                        <span class="price">₹ 85,000</span>
+                        <button class="add-cart"
+                            onclick="addToCart('City Lights', 85000, 'https://images.unsplash.com/photo-1578301978693-85fa9c026b47?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">Add
+                            to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Art 4 -->
+            <div class="art-card">
+                <div style="overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Art" class="art-img">
+                </div>
+                <div class="art-info">
+                    <div class="art-category">Digital Art • Surreal</div>
+                    <h3 class="art-title">Pastel Dreaming</h3>
+                    <p class="art-artist">by Neha Kapoor</p>
+                    <div class="art-price-row">
+                        <span class="price">₹ 22,000</span>
+                        <button class="add-cart"
+                            onclick="addToCart('Pastel Dreaming', 22000, 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')">Add
+                            to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2 class="logo" style="margin-bottom:15px; font-size:24px;">Mojarto.</h2>
+                <p style="color:var(--text-light); font-size:0.9rem;">The largest online art gallery in India, bringing
+                    together collectors and artists from around the world.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Art Advisory</a></li>
+                    <li><a href="#">Buyer Guidelines</a></li>
+                    <li><a href="#">Seller Guidelines</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">📞 +91 98765 43210</a></li>
+                    <li><a href="#">✉️ hello@mojartostyle.com</a></li>
+                    <li><a href="#">📍 New Delhi, India</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Pastel Art Marketplace. Inspired by Mojarto. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Sign In Modal -->
+    <div id="signin-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close"
+                onclick="document.getElementById('signin-modal').style.display='none'">&times;</span>
+            <h2>Sign In</h2>
+            <form
+                onsubmit="event.preventDefault(); alert('Signed in successfully!'); document.getElementById('signin-modal').style.display='none';">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label>Email ID</label>
+                    <input type="email" placeholder="Enter your email address" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sell Art Modal -->
+    <div id="sell-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close"
+                onclick="document.getElementById('sell-modal').style.display='none'">&times;</span>
+            <h2>Sell Your Art</h2>
+            <form
+                onsubmit="event.preventDefault(); alert('Artwork submitted successfully!'); document.getElementById('sell-modal').style.display='none';">
+                <div class="form-group">
+                    <label>Upload a File</label>
+                    <input type="file" accept="image/*" required style="padding: 8px 10px;">
+                </div>
+                <div class="form-group">
+                    <label>Artist Name</label>
+                    <input type="text" placeholder="Enter artist name" required>
+                </div>
+                <div class="form-group">
+                    <label>About the Painting</label>
+                    <textarea rows="3" placeholder="Describe the artwork and its meaning..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" placeholder="Enter price" required min="1">
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Artwork</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close"
+                onclick="document.getElementById('cart-modal').style.display='none'">&times;</span>
+            <h2>Your Cart</h2>
+            <div id="cart-items"
+                style="max-height: 300px; overflow-y: auto; margin-bottom: 20px; display:flex; flex-direction:column; gap:15px;">
+                <!-- Cart items will be injected here -->
+            </div>
+
+            <div
+                style="display:flex; justify-content:space-between; font-weight:bold; font-size:1.2rem; border-top:1px solid #ddd; padding-top:15px; margin-bottom:20px;">
+                <span>Total:</span>
+                <span id="cart-total">₹0</span>
+            </div>
+
+            <button class="btn btn-primary"
+                onclick="alert('Proceeding to checkout!'); document.getElementById('cart-modal').style.display='none';">Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        // Cart Logic
+        let cart = JSON.parse(localStorage.getItem('pastelCart')) || [];
+
+        function addToCart(title, price, image) {
+            cart.push({ id: Date.now(), title, price, image });
+            saveCart();
+            updateCartUI();
+            alert(`Added '${title}' to cart!`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            updateCartUI();
+        }
+
+        function saveCart() {
+            localStorage.setItem('pastelCart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            // Update button count
+            const cartBtn = document.getElementById('cart-btn');
+            if (cartBtn) cartBtn.innerText = `Cart (${cart.length})`;
+
+            // Update modal items
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            if (!cartItemsContainer || !cartTotal) return;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="color:var(--text-light); text-align:center;">Your cart is empty.</p>';
+                cartTotal.innerText = '₹0';
+                return;
+            }
+
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.price;
+                const itemDiv = document.createElement('div');
+                itemDiv.style.display = 'flex';
+                itemDiv.style.justifyContent = 'space-between';
+                itemDiv.style.alignItems = 'center';
+
+                itemDiv.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <img src="${item.image}" style="width:50px; height:50px; object-fit:cover; border-radius:8px;">
+                        <div>
+                            <div style="font-weight:500; font-size:0.95rem;">${item.title}</div>
+                            <div style="color:var(--text-light); font-size:0.85rem;">₹${item.price.toLocaleString('en-IN')}</div>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" style="background:none; border:none; color:red; cursor:pointer; font-size:1.2rem;">&times;</button>
+                `;
+                cartItemsContainer.appendChild(itemDiv);
+            });
+
+            cartTotal.innerText = `₹${total.toLocaleString('en-IN')}`;
+        }
+
+        // Initialize UI on load
+        window.onload = () => {
+            updateCartUI();
+        };
+    </script>
+</body>
+
+</html>

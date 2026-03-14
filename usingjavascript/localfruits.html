@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let Fruits = ["apple","mango","orange"];
+        localStorage.setItem("fruitList",JSON.stringify(fruits));
+        let storedFruits = JSON.parse(localStorage.getItem("fruit"));
+        console.log(storedFruits);
+    </script>
+</body>
+</html>

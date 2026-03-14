@@ -1,0 +1,34 @@
+.container {
+    background-color: lightseagreen;   
+    text-align: center;                
+    font-family: Arial;                
+    padding: 20px;
+}
+.intro {
+    background-color: maroon;         
+    color: white;                      
+    padding: 20px;
+    margin: 20px;
+    border-radius: 20px;              
+}
+.reason {
+    background-color: maroon;
+    color: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 20px;
+}
+.deals {
+    background-color: maroon;
+    color: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 20px;
+}
+.Support {
+    background-color: maroon;
+    color: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 20px;
+}

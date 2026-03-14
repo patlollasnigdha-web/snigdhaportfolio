@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="main" class = "heading">This is main heading</h1>
+    <script>
+        let list = [10,20,30,40];
+        let list1 = list.map((num) => num*2);
+        console.log(list1);
+        let products = [
+            {name:"bag",price:100},
+            {name:"book",price:70},
+            {name:"pen",price:50}
+        ];
+        let plist = products.map((p) => p.name.toUpperCase());
+        console.log(plist);
+        let names = ["xxx","yyy","zzz"];
+        let Unames = names.map((n) => n.toUpperCase());
+        console.log(Unames);
+        // filter method
+        let arr = [1,2,3,4,5,6,7,8,9,10];
+        let even = arr.filter((n)=> n%2 === 0);
+        console.log(even);
+        let marks = [45,56,34,67,12,20,45,33];
+        let m1 = marks.filter((n)=> m>30);
+        console.log(m1);
+    </script>
+</body>
+</html>

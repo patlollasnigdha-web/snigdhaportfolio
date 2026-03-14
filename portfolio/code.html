@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snigdha Patlolla | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --accent: #f89820;
+      --accent-dim: rgba(248, 152, 32, 0.12);
+      --bg: #0e0e0e;
+      --surface: #161616;
+      --surface2: #1e1e1e;
+      --border: #2a2a2a;
+      --text: #e8e8e8;
+      --muted: #888;
+      --light-bg: #f4f4f4;
+      --light-surface: #ffffff;
+      --light-surface2: #f9f9f9;
+      --light-border: #e2e2e2;
+      --light-text: #1a1a1a;
+      --light-muted: #666;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── HERO ─────────────────────────────────── */
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(248, 152, 32, 0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-avatar {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      object-fit: cover;
+      margin-bottom: 20px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 0 0 6px rgba(248, 152, 32, 0.1);
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .hero .subtitle {
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    .hero .tagline {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 12px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 300;
+    }
+
+    .hero-links {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: 1px solid var(--border);
+      padding: 7px 16px;
+      border-radius: 24px;
+      transition: 0.2s;
+    }
+
+    .hero-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── WRAPPER ──────────────────────────────── */
+    .wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 24px;
+    }
+
+    /* ── SECTION ──────────────────────────────── */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px;
+      margin-bottom: 24px;
+    }
+
+    section h2 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--accent);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    section p {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ── ABOUT CARDS ──────────────────────────── */
+    .attr-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .attr-card {
+      flex: 1;
+      min-width: 150px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .attr-card h4 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    .attr-card ul {
+      list-style: none;
+    }
+
+    .attr-card ul li {
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 4px 0;
+      font-weight: 300;
+    }
+
+    .attr-card ul li::before {
+      content: "· ";
+      color: var(--accent);
+    }
+
+    /* ── ACADEMIC TABLE ───────────────────────── */
+    .acad-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin: 28px 0 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    table th {
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: #ccc;
+      font-weight: 300;
+    }
+
+    table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table td:first-child {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ── SKILLS ───────────────────────────────── */
+    .skills-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-badge {
+      background: var(--surface2);
+      color: var(--text);
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+
+    a.skill-badge {
+      text-decoration: none;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-color: rgba(248, 152, 32, 0.3);
+      transition: 0.2s;
+      position: relative;
+    }
+
+    a.skill-badge::after {
+      content: " ↗";
+      font-size: 0.72rem;
+      opacity: 0.7;
+    }
+
+    a.skill-badge:hover {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+
+    /* ── PROJECTS GRID ────────────────────────── */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 20px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: 0.2s;
+      background: var(--surface2);
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(248, 152, 32, 0.15), 0 8px 24px rgba(0, 0, 0, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .project-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.55;
+      font-weight: 300;
+    }
+
+    .project-card .tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: #111;
+      padding: 3px 10px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── CREDENTIALS ──────────────────────────── */
+    .cred-list {
+      list-style: none;
+    }
+
+    .cred-list li {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 300;
+    }
+
+    .cred-list li:last-child {
+      border-bottom: none;
+    }
+
+    .cred-list li span strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .cred-list a {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(248, 152, 32, 0.3);
+      padding: 4px 12px;
+      border-radius: 12px;
+      transition: 0.2s;
+    }
+
+    .cred-list a:hover {
+      background: var(--accent);
+      color: #111;
+    }
+
+    /* ── CONTACT SECTION ─────────────────────── */
+    .contact-intro {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: 0.2s;
+    }
+
+    .contact-row:hover {
+      border-color: var(--accent);
+      background: rgba(248, 152, 32, 0.05);
+    }
+
+    .contact-row-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(248, 152, 32, 0.12);
+      border: 1px solid rgba(248, 152, 32, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-row-info {
+      flex: 1;
+    }
+
+    .contact-row-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-row-value {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .contact-row-arrow {
+      color: var(--accent);
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    .contact-row:hover .contact-row-arrow {
+      opacity: 1;
+    }
+
+    .availability-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: rgba(248, 152, 32, 0.06);
+      border: 1px solid rgba(248, 152, 32, 0.2);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .avail-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4caf50;
+      flex-shrink: 0;
+      box-shadow: 0 0 6px rgba(76, 175, 80, 0.6);
+    }
+
+    /* ── FOOTER ───────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.78rem;
+      color: #444;
+      border-top: 1px solid var(--border);
+    }
+
+    footer span {
+      color: #3a3a3a;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────── */
+    @media (max-width: 600px) {
+      .hero {
+        padding: 50px 20px 42px;
+      }
+
+      section {
+        padding: 26px 20px;
+      }
+
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .contact-strip {
+        padding: 22px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-avatar"
+      src="https://t3.ftcdn.net/jpg/09/35/42/06/360_F_935420696_5o8FaQMB73VNh9H2JCILbwAyTgJrsKHs.jpg"
+      alt="Snigdha Patlolla" />
+    <h1>Snigdha Patlolla</h1>
+    <div class="subtitle">B.Tech CSE &nbsp;·&nbsp; KL University</div>
+    <p class="tagline">
+      Computer Science student building interactive web projects and solving problems with code.
+    </p>
+    <div class="hero-links">
+      <a href="https://www.linkedin.com/in/snigdha-patlolla-a624a5389/" target="_blank">LinkedIn</a>
+      <a href="https://www.codechef.com/users/snigdha_269" target="_blank">CodeChef</a>
+      <a href="https://www.hackerrank.com/profile/snigdha_269" target="_blank">HackerRank</a>
+      <a href="https://www.freecodecamp.org/snigdha10" target="_blank">freeCodeCamp</a>
+    </div>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- ABOUT -->
+    <section>
+      <h2>About Me</h2>
+      <p>
+        I'm a Computer Science Engineering student at KL University, focused on building efficient software and
+        interactive web experiences. I enjoy front-end development and have hands-on experience with Java, Python,
+        HTML, CSS, and JavaScript.
+      </p>
+
+      <div class="attr-row">
+        <div class="attr-card">
+          <h4>Hobbies</h4>
+          <ul>
+            <li>Coding &amp; Open Source</li>
+            <li>Photography</li>
+            <li>Travel &amp; Exploration</li>
+          </ul>
+        </div>
+        <div class="attr-card">
+          <h4>Strengths</h4>
+          <ul>
+            <li>Quick Learner</li>
+            <li>Analytical Thinking</li>
+            <li>Persistence</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acad-label">Academic Profile</div>
+      <table>
+        <tr>
+          <th>Qualification</th>
+          <th>Institution</th>
+          <th>Score</th>
+        </tr>
+        <tr>
+          <td>B.Tech (CSE)</td>
+          <td>KL University</td>
+          <td>Ongoing</td>
+        </tr>
+        <tr>
+          <td>Intermediate</td>
+          <td>Sarath Junior College</td>
+          <td>95%</td>
+        </tr>
+        <tr>
+          <td>Schooling</td>
+          <td>Sri Satya Sai Vidya Vihar</td>
+          <td>92%</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-flex">
+        <span class="skill-badge">C</span>
+        <span class="skill-badge">Java</span>
+        <span class="skill-badge">Python</span>
+        <a href="html-projects.html" class="skill-badge">HTML5</a>
+        <a href="css-projects.html" class="skill-badge">CSS3</a>
+        <a href="js-projects.html" class="skill-badge">JavaScript</a>
+      </div>
+      <p style="margin-top:16px; font-size:0.8rem;">
+        Click on <strong style="color:var(--accent)">HTML5</strong>,
+        <strong style="color:var(--accent)">CSS3</strong>, or
+        <strong style="color:var(--accent)">JavaScript</strong> to view projects built with that technology.
+      </p>
+    </section>
+
+
+
+    <!-- CREDENTIALS -->
+    <section>
+      <h2>Credentials &amp; Certifications</h2>
+      <ul class="cred-list">
+        <li>
+          <span><strong>freeCodeCamp</strong> — Responsive Web Design</span>
+          <a href="https://www.freecodecamp.org/snigdha10" target="_blank">Verify ↗</a>
+        </li>
+        <li>
+          <span><strong>CodeChef</strong> — Problem Solving</span>
+          <a href="https://www.codechef.com/users/snigdha_269" target="_blank">Verify ↗</a>
+        </li>
+        <li>
+          <span><strong>HackerRank</strong> — Java Certification</span>
+          <a href="https://www.hackerrank.com/profile/snigdha_269" target="_blank">Verify ↗</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section>
+      <h2>Get in Touch</h2>
+      <p class="contact-intro">
+        I'm open to internships, collaborations, and front-end project opportunities.
+        Feel free to reach out through any of the platforms below — I typically respond within a day.
+      </p>
+
+      <div class="contact-grid">
+
+        <a href="mailto:snigdha.p@kluniversity.in" class="contact-row">
+          <div class="contact-row-icon">✉️</div>
+          <div class="contact-row-info">
+            <div class="contact-row-label">Email</div>
+            <div class="contact-row-value">snigdha.p@kluniversity.in</div>
+          </div>
+          <span class="contact-row-arrow">↗</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/snigdha-patlolla-a624a5389/" target="_blank" class="contact-row">
+          <div class="contact-row-icon">💼</div>
+          <div class="contact-row-info">
+            <div class="contact-row-label">LinkedIn</div>
+            <div class="contact-row-value">snigdha-patlolla-a624a5389</div>
+          </div>
+          <span class="contact-row-arrow">↗</span>
+        </a>
+
+        <a href="https://www.hackerrank.com/profile/snigdha_269" target="_blank" class="contact-row">
+          <div class="contact-row-icon">🏆</div>
+          <div class="contact-row-info">
+            <div class="contact-row-label">HackerRank</div>
+            <div class="contact-row-value">snigdha_269</div>
+          </div>
+          <span class="contact-row-arrow">↗</span>
+        </a>
+
+        <a href="https://www.codechef.com/users/snigdha_269" target="_blank" class="contact-row">
+          <div class="contact-row-icon">🍴</div>
+          <div class="contact-row-info">
+            <div class="contact-row-label">CodeChef</div>
+            <div class="contact-row-value">snigdha_269</div>
+          </div>
+          <span class="contact-row-arrow">↗</span>
+        </a>
+
+        <a href="https://www.freecodecamp.org/snigdha10" target="_blank" class="contact-row">
+          <div class="contact-row-icon">🔥</div>
+          <div class="contact-row-info">
+            <div class="contact-row-label">freeCodeCamp</div>
+            <div class="contact-row-value">snigdha10</div>
+          </div>
+          <span class="contact-row-arrow">↗</span>
+        </a>
+
+      </div>
+
+      <div class="availability-note">
+        <span class="avail-dot"></span>
+        Currently available for internships and open to collaborations.
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <span>© 2026 Snigdha Patlolla &nbsp;·&nbsp; CSE Student Portfolio</span>
+  </footer>
+
+</body>
+
+</html>

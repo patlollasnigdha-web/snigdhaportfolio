@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mojarto Clone - Buy Art Online</title>
+    <style>
+        /* --- CSS STYLES --- */
+
+        :root {
+            --pastel-pink: #FFD1DC;
+            --pastel-peach: #FFDFD3;
+            --pastel-yellow: #FDFD96;
+            --pastel-green: #B5EAD7;
+            --pastel-blue: #C7CEEA;
+            --pastel-purple: #E2F0CB;
+            --bg-color: #FAF9F6;
+            --text-dark: #2C3E50;
+            --text-light: #7F8C8D;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        /* Top Header (Logo, Search, Auth) */
+        header {
+            background-color: var(--pastel-blue);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .header-search {
+            display: flex;
+            flex-grow: 1;
+            max-width: 500px;
+            margin: 0 20px;
+        }
+
+        .header-search input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+
+        .header-search button {
+            padding: 10px 20px;
+            background-color: var(--pastel-blue);
+            color: var(--text-dark);
+            border: none;
+            cursor: pointer;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .header-actions a {
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        /* Secondary Category Nav (Like Mojarto) */
+        .category-nav {
+            background-color: #f9f9f9;
+            padding: 12px 5%;
+            border-bottom: 1px solid #eaeaea;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .category-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .category-nav a {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            transition: color 0.2s;
+        }
+
+        .category-nav a:hover {
+            color: var(--pastel-pink);
+        }
+
+        /* Visual Category Section */
+        .section-title {
+            text-align: center;
+            font-size: 24px;
+            margin: 40px 0 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .category-circles {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px 5%;
+            flex-wrap: wrap;
+        }
+
+        .circle-item {
+            text-align: center;
+            width: 120px;
+        }
+
+        .circle-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .circle-item:hover .circle-img {
+            transform: scale(1.05);
+            border: 3px solid var(--pastel-pink);
+        }
+
+        .circle-item span {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Artworks Grid Section */
+        .art-container {
+            padding: 20px 5% 60px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .art-card {
+            background: #fff;
+            padding: 10px;
+            border: 1px solid #eee;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .art-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .art-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .art-category-tag {
+            font-size: 11px;
+            color: var(--text-dark);
+            text-transform: uppercase;
+        }
+
+        .art-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        .art-artist {
+            color: var(--text-dark);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+
+        .art-price {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+
+        .buy-btn {
+            background-color: var(--pastel-pink);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .buy-btn:hover {
+            background-color: var(--pastel-peach);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal:target {
+            display: flex;
+        }
+
+        .modal-dialog {
+            background-color: var(--pastel-blue);
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 700px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text-dark);
+            text-decoration: none;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            color: var(--text-dark);
+        }
+
+        .modal-img {
+            flex: 0 0 300px;
+            max-width: 300px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .modal-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-title {
+            font-size: 26px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .modal-artist {
+            color: var(--pastel-pink);
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .modal-meaning-heading {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .modal-text {
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .clickable-img {
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .clickable-img:hover {
+            opacity: 0.85;
+        }
+
+        @media (max-width: 600px) {
+            .modal-dialog {
+                flex-direction: column;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .modal-img {
+                flex: none;
+                max-width: 100%;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.4);
+                transform-origin: center;
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pop-anim {
+            animation: popIn 0.3s ease;
+            display: inline-block;
+        }
+    </style>
+
+    <!-- FLASHY OVERRIDES -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Flashy Theme Settings */
+        body {
+            background: #F5F5DC !important;
+            /* Beige */
+            color: #334155 !important;
+            font-family: 'Space Grotesk', sans-serif !important;
+            overflow-x: hidden;
+        }
+
+
+        /* Glassmorphism Header */
+        header,
+        .category-nav {
+            background: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(15px) !important;
+            -webkit-backdrop-filter: blur(15px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        }
+
+        .logo a,
+        .logo {
+            color: #334155 !important;
+            font-size: 34px !important;
+            font-weight: 700 !important;
+            letter-spacing: -1px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        .header-search input {
+            background: rgba(255, 255, 255, 0.8) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: #334155 !important;
+            border-radius: 25px 0 0 25px !important;
+            padding-left: 20px !important;
+            font-family: 'Space Grotesk', sans-serif !important;
+        }
+
+        .header-search input:focus {
+            outline: none !important;
+            border-color: rgba(79, 172, 254, 0.5) !important;
+            box-shadow: 0 0 15px rgba(79, 172, 254, 0.2) !important;
+        }
+
+        .header-search button {
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%) !important;
+            border: none !important;
+            border-radius: 0 25px 25px 0 !important;
+            color: #334155 !important;
+            font-weight: 700 !important;
+            letter-spacing: 1px;
+            transition: all 0.3s ease !important;
+        }
+
+        .header-search button:hover {}
+
+        .header-actions a,
+        .category-nav a {
+            color: #ffffff !important;
+            letter-spacing: 0.5px !important;
+            transition: all 0.3s ease !important;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .header-actions a:hover,
+        .category-nav a:hover {
+            color: #ffffff !important;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        /* Glass Cards / Sidebars / Modals */
+        aside,
+        .art-card,
+        .modal-dialog {
+            background: rgba(255, 255, 255, 0.65) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.8) !important;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07) !important;
+            border-radius: 16px !important;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06) !important;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+        }
+
+        aside h3,
+        aside label,
+        .modal-title,
+        #login-modal h3,
+        #cart-modal h3 {
+            color: #334155 !important;
+            border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        aside select,
+        aside input {
+            background: rgba(255, 255, 255, 0.6) !important;
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+            color: #334155 !important;
+            font-family: 'Space Grotesk', sans-serif !important;
+        }
+
+        /* Buttons */
+        aside button,
+        .buy-btn,
+        #cart-modal button {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%) !important;
+            border: none !important;
+            border-radius: 30px !important;
+            color: #334155 !important;
+            font-weight: 700 !important;
+            box-shadow: 0 5px 15px rgba(245, 175, 25, 0.3) !important;
+            transition: all 0.3s ease !important;
+        }
+
+        aside button:hover,
+        .buy-btn:hover,
+        #cart-modal button:hover {
+            transform: translateY(-3px) scale(1.05) !important;
+            box-shadow: 0 10px 25px rgba(245, 175, 25, 0.6) !important;
+        }
+
+        /* Hover Effects */
+        .art-card:hover {
+            transform: translateY(-12px) !important;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6) !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .art-card img {
+            border-radius: 10px !important;
+            transition: transform 0.5s ease, filter 0.5s ease !important;
+            filter: brightness(0.9);
+        }
+
+        .art-card:hover img {
+            transform: scale(1.05) !important;
+            filter: brightness(1.1);
+        }
+
+        .art-title {
+            color: #334155 !important;
+            font-size: 1.3rem !important;
+            font-weight: 700 !important;
+            margin-top: 15px !important;
+        }
+
+        .art-artist,
+        .art-category-tag,
+        .modal-text {
+            color: #334155 !important;
+        }
+
+        .art-price,
+        #cart-total {
+            color: #334155 !important;
+            font-size: 1.2rem !important;
+            font-weight: 700 !important;
+
+        }
+
+        /* Typography Embellishments */
+        .section-title {
+            color: #334155 !important;
+            font-weight: 700 !important;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            margin: 50px 0 40px !important;
+            letter-spacing: 2px;
+        }
+
+
+        /* Hero Banner enhancements */
+        .hero-banner {
+            position: relative;
+            width: 100% !important;
+            height: 85vh !important;
+            max-width: none !important;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+            background: url('https://picsum.photos/id/1020/1920/1080') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 80px !important;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif !important;
+            color: #ffffff !important;
+            font-size: 4.5rem !important;
+            font-weight: 700 !important;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6) !important;
+            margin-bottom: 20px;
+            -webkit-background-clip: unset !important;
+        }
+
+
+        .hero-subtitle {
+            font-family: 'Space Grotesk', sans-serif !important;
+            color: #ffffff !important;
+            font-size: 1.2rem !important;
+            font-weight: 400 !important;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5) !important;
+            max-width: 600px;
+            margin: 0 auto 40px auto !important;
+            line-height: 1.6;
+        }
+
+        .shop-now-btn {
+            display: inline-block;
+            background: #ffffff !important;
+            color: #334155 !important;
+            border-radius: 0 !important;
+            padding: 16px 40px !important;
+            font-size: 13px !important;
+            font-weight: bold !important;
+            text-transform: uppercase !important;
+            letter-spacing: 2px !important;
+            text-decoration: none !important;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2) !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .shop-now-btn:hover {
+            box-shadow: 0 15px 35px rgba(0, 242, 254, 0.7) !important;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+        }
+
+        /* Badges & Accents */
+        .sale-tag {
+            background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%) !important;
+            box-shadow: 0 5px 15px rgba(255, 8, 68, 0.5) !important;
+            border-radius: 20px !important;
+            padding: 6px 15px !important;
+        }
+
+        .modal-artist,
+        .modal-meaning-heading {
+            color: #334155 !important;
+        }
+
+        .close-btn {
+            color: rgba(0, 0, 0, 0.4) !important;
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            top: -10px !important;
+            right: -10px !important;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #f12711 !important;
+            background: rgba(0, 0, 0, 0.1);
+
+        }
+
+        /* Cart Items Fix */
+        #cart-items span {
+            color: #f1f5f9 !important;
+        }
+
+        .modal-dialog form input {
+            background: rgba(255, 255, 255, 0.8) !important;
+            color: #334155 !important;
+            border: 1px solid rgba(0, 0, 0, 0.1) !important;
+        }
+
+        /* Scrollbar customization */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--pastel-blue);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            border-top: 3px solid #334155;
+            top: 100%;
+            left: -20px;
+        }
+
+        .dropdown-content a {
+            color: #334155 !important;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f5f9;
+        }
+
+        .dropdown:focus-within .dropdown-content,
+        .dropdown:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+    <header
+        style="display:flex; justify-content:space-between; align-items:center; padding: 25px 8%; background: #ffffff; border-bottom: none; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000;">
+        <div class="logo"><a href="index.html"
+                style="font-family: 'Playfair Display', serif; color: #334155 !important; font-size: 32px; font-weight: 700; letter-spacing: 4px; text-decoration: none;">ARTMARKET.</a>
+        </div>
+        <div class="header-actions" style="display: flex; gap: 30px; align-items: center;">
+            <a href="painting.html"
+                style="color: #334155 !important; text-transform: uppercase; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-decoration: none;">Painting</a>
+            <a href="sculpture.html"
+                style="color: #334155 !important; text-transform: uppercase; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-decoration: none;">Sculpture</a>
+
+            <div class="dropdown">
+                <a href="#"
+                    style="color: #334155 !important; text-transform: uppercase; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-decoration: none; cursor: default;">More
+                    &#9662;</a>
+                <div class="dropdown-content">
+                    <a href="digital-art.html">Digital Art</a>
+                    <a href="folk-art.html">Folk Art</a>
+                    <a href="crochet.html">Crochet</a>
+                    <a href="quilling.html">Quilling</a>
+                    <a href="printmaking.html">Printmaking</a>
+                </div>
+            </div>
+            <a href="#sell-modal"
+                style="color: #334155 !important; text-transform: uppercase; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-decoration: none;">Sell
+                Art</a>
+            <a href="#login-modal"
+                style="color: #334155 !important; text-transform: uppercase; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-decoration: none;">Login</a>
+            <a href="#cart-modal"
+                style="color: #334155 !important; text-transform: uppercase; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-decoration: none;">Cart
+                (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+
+
+
+
+    <h2 class="section-title">Painting Collection</h2>
+    <div style="display: flex; max-width: 1400px; margin: 0 auto; gap: 30px; padding: 0 5%; flex-wrap: wrap;">
+        <!-- Sidebar -->
+        <aside
+            style="flex: 0 0 250px; background: #fff; border: 1px solid #eee; padding: 25px; border-radius: 8px; height: fit-content; position: sticky; top: 80px; margin-bottom: 40px;">
+            <h3
+                style="margin-bottom: 20px; font-size: 20px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; color: var(--text-dark);">
+                Filter Artworks</h3>
+
+            <div style="margin-bottom: 25px;">
+                <label style="font-weight: 600; display: block; margin-bottom: 10px; color: var(--text-dark);">Price
+                    Range</label>
+                <input type="range" min="1000" max="100000" value="50000" style="width: 100%; cursor: pointer;">
+                <div
+                    style="display: flex; justify-content: space-between; font-size: 13px; color: var(--text-dark); margin-top: 5px;">
+                    <span>₹1K</span>
+                    <span>₹100K+</span>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="font-weight: 600; display: block; margin-bottom: 10px; color: var(--text-dark);">Canvas
+                    Size</label>
+                <select
+                    style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ccc; font-size: 14px; color: var(--text-dark);">
+                    <option>Any Size</option>
+                    <option>Small (up to 12")</option>
+                    <option>Medium (up to 24")</option>
+                    <option>Large (up to 36")</option>
+                    <option>Oversized</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="font-weight: 600; display: block; margin-bottom: 10px; color: var(--text-dark);">Categories</label>
+                <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--text-dark);">
+                    <label style="cursor: pointer;"><input type="checkbox" checked> Painting</label>
+                    <label style="cursor: pointer;"><input type="checkbox" checked> Sculpture</label>
+                    <label style="cursor: pointer;"><input type="checkbox" checked> Digital Art</label>
+                    <label style="cursor: pointer;"><input type="checkbox" checked> Folk Art</label>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="font-weight: 600; display: block; margin-bottom: 10px; color: var(--text-dark);">Artist</label>
+                <select
+                    style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ccc; font-size: 14px; color: var(--text-dark);">
+                    <option>All Artists</option>
+                    <option>Ananya Singh</option>
+                    <option>Rahul Verma</option>
+                    <option>Kabir Das</option>
+                    <option>Sita Devi</option>
+                    <option>Vikram Rao</option>
+                </select>
+            </div>
+
+            <button onclick="alert('Filters applied!');"
+                style="width: 100%; padding: 12px; background-color: var(--pastel-pink); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; text-transform: uppercase; font-size: 14px; transition: background-color 0.2s;">Apply
+                Filters</button>
+        </aside>
+
+        <!-- Main Content (Art Container) -->
+        <div style="flex: 1; min-width: 300px;">
+            <section class="art-container" style="padding: 0; padding-bottom: 60px;">
+
+                <div class="grid-container">
+                    <div class="art-card">
+                        <a href="#modal-c-1" title="Click to view meaning and artist details">
+                            <img src="https://picsum.photos/id/145/300/300" alt="Crochet" class="clickable-img">
+                        </a>
+                        <div class="art-category-tag">Yarn • Crochet Art</div>
+                        <div class="art-title">Winter Blanket</div>
+                        <div class="art-artist">by Granny Smith</div>
+                        <div class="price-row">
+                            <span class="art-price">₹ 9,500</span>
+                            <button class="buy-btn" onclick="addToCart('Winter Blanket', '₹ 9,500', event)">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+
+                    <div class="art-card">
+                        <a href="#modal-c-2" title="Click to view meaning and artist details">
+                            <img src="https://picsum.photos/id/146/300/300" alt="Crochet" class="clickable-img">
+                        </a>
+                        <div class="art-category-tag">Yarn • Crochet Art</div>
+                        <div class="art-title">Textured Wall Hanging</div>
+                        <div class="art-artist">by Luna Love</div>
+                        <div class="price-row">
+                            <span class="art-price">₹ 5,000</span>
+                            <button class="buy-btn" onclick="addToCart('Textured Wall Hanging', '₹ 5,000', event)">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </div>
+
+
+
+    <!-- Customer Reviews Section -->
+    <div style="max-width: 1400px; margin: 60px auto 40px; padding: 0 5%;">
+        <h2 class="section-title">What Our Collectors Say</h2>
+        <div class="scroll-container"
+            style="display: flex; gap: 30px; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 15px; scroll-snap-type: x mandatory;">
+            <div
+                style="flex: 0 0 350px; scroll-snap-align: start; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; padding: 25px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+
+                    <div>
+                        <h4 style="color: var(--text-dark); margin: 0; font-size: 1.1rem;">Snigdha</h4>
+                        <div style="color: #64748b; font-size: 14px;"><span
+                                style="font-weight: bold; color: #64748b; font-size: 14px;">Review Score: 5.0 /
+                                5.0</span></div>
+                    </div>
+                </div>
+                <p style="color: var(--text-dark); font-size: 14px; line-height: 1.6;">"Absolutely stunning collection! I
+                    purchased a beautiful digital art piece and the process was so seamless. The quality of curated
+                    artists here is unmatched."</p>
+            </div>
+            <div
+                style="flex: 0 0 350px; scroll-snap-align: start; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; padding: 25px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+
+                    <div>
+                        <h4 style="color: var(--text-dark); margin: 0; font-size: 1.1rem;">Sharanya</h4>
+                        <div style="color: #64748b; font-size: 14px;"><span
+                                style="font-weight: bold; color: #64748b; font-size: 14px;">Review Score: 5.0 /
+                                5.0</span></div>
+                    </div>
+                </div>
+                <p style="color: var(--text-dark); font-size: 14px; line-height: 1.6;">"The filtering sidebar made it incredibly
+                    easy to find a large canvas painting within my exact budget. Excellent gallery experience, highly
+                    recommended."</p>
+            </div>
+            <div
+                style="flex: 0 0 350px; scroll-snap-align: start; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; padding: 25px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+
+                    <div>
+                        <h4 style="color: var(--text-dark); margin: 0; font-size: 1.1rem;">Sanvitha</h4>
+                        <div style="color: #64748b; font-size: 14px;"><span
+                                style="font-weight: bold; color: #64748b; font-size: 14px;">Review Score: 4.0 /
+                                5.0</span></div>
+                    </div>
+                </div>
+                <p style="color: var(--text-dark); font-size: 14px; line-height: 1.6;">"I love knowing the meaning behind the
+                    artwork before I buy. The popup detailing the artist's thoughts is such a brilliant and personal
+                    touch!"</p>
+            </div>
+            <div
+                style="flex: 0 0 350px; scroll-snap-align: start; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; padding: 25px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+
+                    <div>
+                        <h4 style="color: var(--text-dark); margin: 0; font-size: 1.1rem;">Pooja</h4>
+                        <div style="color: #64748b; font-size: 14px;"><span
+                                style="font-weight: bold; color: #64748b; font-size: 14px;">Review Score: 5.0 /
+                                5.0</span></div>
+                    </div>
+                </div>
+                <p style="color: var(--text-dark); font-size: 14px; line-height: 1.6;">"The site is so easy to navigate. I bought
+                    a Madhubani folk art piece for my living room and it looks even better in person. The customer
+                    service is amazing."</p>
+            </div>
+            <div
+                style="flex: 0 0 350px; scroll-snap-align: start; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; padding: 25px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+
+                    <div>
+                        <h4 style="color: var(--text-dark); margin: 0; font-size: 1.1rem;">Mounika</h4>
+                        <div style="color: #64748b; font-size: 14px;"><span
+                                style="font-weight: bold; color: #64748b; font-size: 14px;">Review Score: 5.0 /
+                                5.0</span></div>
+                    </div>
+                </div>
+                <p style="color: var(--text-dark); font-size: 14px; line-height: 1.6;">"A fantastic platform for independent
+                    artists and collectors! The curation is top-notch. I highly recommend placing an order."</p>
+            </div>
+            <div
+                style="flex: 0 0 350px; scroll-snap-align: start; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; padding: 25px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+
+                    <div>
+                        <h4 style="color: var(--text-dark); margin: 0; font-size: 1.1rem;">Srija</h4>
+                        <div style="color: #64748b; font-size: 14px;"><span
+                                style="font-weight: bold; color: #64748b; font-size: 14px;">Review Score: 4.0 /
+                                5.0</span></div>
+                    </div>
+                </div>
+                <p style="color: var(--text-dark); font-size: 14px; line-height: 1.6;">"Great selection of original art. The
+                    delivery was fast and the packaging ensured my painting arrived in perfect condition."</p>
+            </div>
+            <div
+                style="flex: 0 0 350px; scroll-snap-align: start; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; padding: 25px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+
+                    <div>
+                        <h4 style="color: var(--text-dark); margin: 0; font-size: 1.1rem;">Anvith</h4>
+                        <div style="color: #64748b; font-size: 14px;"><span
+                                style="font-weight: bold; color: #64748b; font-size: 14px;">Review Score: 5.0 /
+                                5.0</span></div>
+                    </div>
+                </div>
+                <p style="color: var(--text-dark); font-size: 14px; line-height: 1.6;">"I purchased a sculpture for my office and
+                    it has become the centerpiece of the room. This gallery is a hidden gem for high-quality art."</p>
+            </div>
+            <div
+                style="flex: 0 0 350px; scroll-snap-align: start; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; padding: 25px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+
+                    <div>
+                        <h4 style="color: var(--text-dark); margin: 0; font-size: 1.1rem;">Sashank</h4>
+                        <div style="color: #64748b; font-size: 14px;"><span
+                                style="font-weight: bold; color: #64748b; font-size: 14px;">Review Score: 5.0 /
+                                5.0</span></div>
+                    </div>
+                </div>
+                <p style="color: var(--text-dark); font-size: 14px; line-height: 1.6;">"Incredible collection of photography. I
+                    bought a street life print and the details are impeccable. Would absolutely shop here again."</p>
+            </div>
+            <div
+                style="flex: 0 0 350px; scroll-snap-align: start; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; padding: 25px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+
+                    <div>
+                        <h4 style="color: var(--text-dark); margin: 0; font-size: 1.1rem;">Karthik</h4>
+                        <div style="color: #64748b; font-size: 14px;"><span
+                                style="font-weight: bold; color: #64748b; font-size: 14px;">Review Score: 5.0 /
+                                5.0</span></div>
+                    </div>
+                </div>
+                <p style="color: var(--text-dark); font-size: 14px; line-height: 1.6;">"The entire process from browsing to
+                    checkout was smooth. The new UI is gorgeous, and I found the perfect piece for my home."</p>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Blog Details Section -->
+    <div style="max-width: 1400px; margin: 60px auto; padding: 0 5%; margin-bottom: 100px;">
+        <h2 class="section-title">Latest from Our Blog</h2>
+        <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
+            <div
+                style="flex: 1; min-width: 300px; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06); overflow: hidden;">
+                <img src="https://picsum.photos/id/1062/400/200" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 25px;">
+                    <div
+                        style="color: #64748b; font-size: 12px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">
+                        Oct 12, 2026 • Art History</div>
+                    <h3 style="color: var(--text-dark); margin-bottom: 15px; font-size: 1.3rem;">The Resurgence of Bronze
+                        Sculptures</h3>
+                    <p style="color: var(--text-dark); font-size: 14px; line-height: 1.6; margin-bottom: 20px;">Explore how
+                        modern artists are taking ancient bronze casting techniques and adapting them to tell profound
+                        21st-century stories.</p>
+                    <a href="#blog-modal-1"
+                        style="color: var(--text-dark); font-weight: bold; text-decoration: none; text-underline-offset: 5px;">Read
+                        Article &rarr;</a>
+                </div>
+            </div>
+
+            <div
+                style="flex: 1; min-width: 300px; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06); overflow: hidden;">
+                <img src="https://picsum.photos/id/24/400/200" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 25px;">
+                    <div
+                        style="color: #64748b; font-size: 12px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">
+                        Oct 05, 2026 • Collecting</div>
+                    <h3 style="color: var(--text-dark); margin-bottom: 15px; font-size: 1.3rem;">How to Light Your Paintings at
+                        Home</h3>
+                    <p style="color: var(--text-dark); font-size: 14px; line-height: 1.6; margin-bottom: 20px;">A comprehensive
+                        guide to choosing the perfect lighting temperature and angles so your canvas artwork looks like
+                        it belongs in a museum.</p>
+                    <a href="#blog-modal-2"
+                        style="color: var(--text-dark); font-weight: bold; text-decoration: none; text-underline-offset: 5px;">Read
+                        Article &rarr;</a>
+                </div>
+            </div>
+
+            <div
+                style="flex: 1; min-width: 300px; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06); overflow: hidden;">
+                <img src="https://picsum.photos/id/326/400/200" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 25px;">
+                    <div
+                        style="color: #64748b; font-size: 12px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">
+                        Sep 28, 2026 • Artist Spotlight</div>
+                    <h3 style="color: var(--text-dark); margin-bottom: 15px; font-size: 1.3rem;">Interview with Digital Artist
+                        Kabir Das</h3>
+                    <p style="color: var(--text-dark); font-size: 14px; line-height: 1.6; margin-bottom: 20px;">We sit down with
+                        Kabir to discuss his breathtaking "Neon Dreams" collection and his creative workflow in
+                        generating cyberpunk landscapes.</p>
+                    <a href="#blog-modal-3"
+                        style="color: var(--text-dark); font-weight: bold; text-decoration: none; text-underline-offset: 5px;">Read
+                        Article &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+
+    <div id="modal-painting-0" class="modal">
+        <div class="modal-dialog">
+            <a href="#" class="close-btn" title="Close">&times;</a>
+            <img src="https://picsum.photos/id/214/300/300" alt="Painting" class="modal-img">
+            <div class="modal-info">
+                <h3 class="modal-title">City Lights</h3>
+                <div class="modal-artist">Artist: Ananya Singh</div>
+                <div class="modal-text"><strong>About the Artist:</strong> Ananya Singh is an award-winning contemporary
+                    painter.</div>
+
+                <h4 class="modal-meaning-heading">Meaning of the Artwork:</h4>
+                <div class="modal-text">Visualizes the isolation yet vibrant interconnectivity of metropolitan life.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-painting-1" class="modal">
+        <div class="modal-dialog">
+            <a href="#" class="close-btn" title="Close">&times;</a>
+            <img src="https://picsum.photos/id/100/300/300" alt="Painting" class="modal-img">
+            <div class="modal-info">
+                <h3 class="modal-title">Abstract Sea</h3>
+                <div class="modal-artist">Artist: Arya M</div>
+                <div class="modal-text"><strong>About the Artist:</strong> Arya captures the tempestuous nature of
+                    water.</div>
+
+                <h4 class="modal-meaning-heading">Meaning of the Artwork:</h4>
+                <div class="modal-text">Reflects the chaos and calm of human emotion.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-painting-2" class="modal">
+        <div class="modal-dialog">
+            <a href="#" class="close-btn" title="Close">&times;</a>
+            <img src="https://picsum.photos/id/103/300/300" alt="Painting" class="modal-img">
+            <div class="modal-info">
+                <h3 class="modal-title">Morning Bliss</h3>
+                <div class="modal-artist">Artist: Tara S</div>
+                <div class="modal-text"><strong>About the Artist:</strong> Tara is known for soft morning light
+                    representations.</div>
+
+                <h4 class="modal-meaning-heading">Meaning of the Artwork:</h4>
+                <div class="modal-text">A gentle start to a hopeful day.</div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Sell Art Modal -->
+    <div id="sell-modal" class="modal">
+        <div class="modal-dialog form-dialog"
+            style="flex-direction: column; max-width: 500px; animation: slideIn 0.3s forwards;">
+            <a href="#" class="close-btn" title="Close">&times;</a>
+            <h3 style="margin-bottom: 20px;">Sell Your Artwork</h3>
+            <form style="display: flex; flex-direction: column; gap: 15px; width: 100%;">
+                <label style="color:#334155; font-weight:bold; margin-bottom:-10px;">Upload Image</label>
+                <input type="file" accept="image/*" required
+                    style="padding: 10px; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; background: rgba(255, 255, 255, 0.8); color:#334155;">
+
+                <input type="text" placeholder="Artist Name" required
+                    style="padding: 10px; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; background: rgba(255, 255, 255, 0.8); color:#334155;">
+
+                <input type="number" placeholder="Price (₹)" required min="1"
+                    style="padding: 10px; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; background: rgba(255, 255, 255, 0.8); color:#334155;">
+
+                <textarea placeholder="Artwork Description & Meaning" required rows="4"
+                    style="padding: 10px; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; background: rgba(255, 255, 255, 0.8); color:#334155; font-family: 'Space Grotesk', sans-serif; resize:vertical;"></textarea>
+
+                <button type="button" onclick="alert('Artwork submitted successfully!'); window.location.hash='';"
+                    style="padding: 12px; background: var(--pastel-blue); color: var(--text-dark); border: 1px solid #475569; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold; text-transform:uppercase; transition: background 0.2s;">Submit
+                    Artwork</button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Blog Modals -->
+    <div id="blog-modal-1" class="modal">
+        <div class="modal-dialog form-dialog"
+            style="flex-direction: column; max-width: 800px; max-height: 80vh; overflow-y: auto; animation: slideIn 0.3s forwards;">
+            <a href="#" class="close-btn" title="Close">&times;</a>
+            <div
+                style="color: #64748b; font-size: 13px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">
+                Oct 12, 2026 • Art History</div>
+            <img src="https://picsum.photos/id/1062/800/300"
+                style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 20px;">
+            <h2
+                style="color: var(--text-dark); margin-bottom: 25px; font-size: 2rem; border-bottom: 1px solid rgba(0,0,0,0.08); padding-bottom: 15px;">
+                The Resurgence of Bronze Sculptures</h2>
+            <div
+                style="color: var(--text-dark); font-size: 16px; line-height: 1.8; display: flex; flex-direction: column; gap: 15px;">
+                <p>Bronze casting is one of the oldest and most revered art forms known to humanity, with its roots
+                    stretching back to antiquity. For centuries, the technique was reserved for royalty, mythology, and
+                    monumental figures. However, walking through contemporary art galleries today reveals that this
+                    ancient medium is experiencing a massive and profound resurgence.</p>
+                <p>Modern sculptors, like our featured artist Vikram Rao, are taking these heavy, historically rigid
+                    materials and subverting our expectations. They are forging pieces that feel fluid, fragmented, and
+                    undeniably modern.</p>
+                <p>The appeal lies in the permanence of bronze juxtaposed with the fleeting, fragile nature of our
+                    digital era. In a world where everything is reproducible with a click, a physically cast, singular
+                    bronze sculpture carries a grounding weight. Artists are experimenting with unique alloys,
+                    acid-washed patinas, and abstract geometric forms to bridge the gap between ancient mastery and
+                    21st-century introspection.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="blog-modal-2" class="modal">
+        <div class="modal-dialog form-dialog"
+            style="flex-direction: column; max-width: 800px; max-height: 80vh; overflow-y: auto; animation: slideIn 0.3s forwards;">
+            <a href="#" class="close-btn" title="Close">&times;</a>
+            <div
+                style="color: #64748b; font-size: 13px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">
+                Oct 05, 2026 • Collecting</div>
+            <img src="https://picsum.photos/id/24/800/300"
+                style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 20px;">
+            <h2
+                style="color: var(--text-dark); margin-bottom: 25px; font-size: 2rem; border-bottom: 1px solid rgba(0,0,0,0.08); padding-bottom: 15px;">
+                How to Light Your Paintings at Home</h2>
+            <div
+                style="color: var(--text-dark); font-size: 16px; line-height: 1.8; display: flex; flex-direction: column; gap: 15px;">
+                <p>You’ve finally acquired that perfect canvas piece you’ve been eyeing. You bring it home, hang it on
+                    the wall, and step back... only to find that it looks somewhat dull compared to how vibrant it
+                    seemed in the gallery. The culprit? Poor lighting.</p>
+                <p>Great lighting doesn't just display a painting; it brings it to life. Here are three essential tips
+                    to ensure your art looks like a museum piece in your living room:</p>
+                <p><strong>1. Watch the Color Temperature (Kelvins):</strong> Art galleries typically illuminate their
+                    spaces around 3000K to 4000K, offering a crisp, clean white light without the yellowing effect of
+                    standard incandescent bulbs (2700K) or the blinding, sterile blue of office lights (5000K+).</p>
+                <p><strong>2. Angles Matter:</strong> The ideal lighting angle for hanging artwork is 30 degrees. If the
+                    light is too close to the canvas, it casts heavy shadows over the paint's texture (unless you
+                    deliberately want to highlight thick impasto strokes). If it’s too far back, you risk harsh glares
+                    hitting the eyes of the viewer.</p>
+                <p><strong>3. UV Protection:</strong> Never place a canvas painting in direct sunlight unless you want
+                    the colors to fade away in a few years. Use LED picture lights—they don't emit UV rays or heat,
+                    making them completely safe for long-term preservation.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="blog-modal-3" class="modal">
+        <div class="modal-dialog form-dialog"
+            style="flex-direction: column; max-width: 800px; max-height: 80vh; overflow-y: auto; animation: slideIn 0.3s forwards;">
+            <a href="#" class="close-btn" title="Close">&times;</a>
+            <div
+                style="color: #64748b; font-size: 13px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">
+                Sep 28, 2026 • Artist Spotlight</div>
+            <img src="https://picsum.photos/id/326/800/300"
+                style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 20px;">
+            <h2
+                style="color: var(--text-dark); margin-bottom: 25px; font-size: 2rem; border-bottom: 1px solid rgba(0,0,0,0.08); padding-bottom: 15px;">
+                Interview with Digital Artist Kabir Das</h2>
+            <div
+                style="color: var(--text-dark); font-size: 16px; line-height: 1.8; display: flex; flex-direction: column; gap: 15px;">
+                <p>We sat down with visionary digital artist Kabir Das to discuss the inspiration behind his explosive,
+                    cyberpunk-inspired "Neon Dreams" collection.</p>
+                <p><strong>Q: What inspired your shift into digital media?</strong><br>
+                    <em>Kabir:</em> "I started as a traditional oil painter, but I felt limited by physical space.
+                    Digital art gives me an infinite canvas. I can twist reality, amplify glowing neon effects, and
+                    create deeply immersive, moody atmospheres that are hard to replicate on canvas."
+                </p>
+                <p><strong>Q: Tell us about the meaning behind Neon Dreams.</strong><br>
+                    <em>Kabir:</em> "Neon Dreams is really exploring the divide between human consciousness and our
+                    digital lives. We spend so much time looking into glowing screens. The bright, sharp neon colors in
+                    my work represent how technology can be both deeply isolating and incredibly beautiful
+                    simultaneously. It's that feeling of walking through a crowded, brightly lit city at 3 AM while
+                    wearing headphones—surrounded by energy, but entirely in your own world."
+                </p>
+                <p><strong>Q: What is your creative workflow?</strong><br>
+                    <em>Kabir:</em> "I start with rough, messy concept sketches on my tablet, usually just mapping out
+                    lighting sources. Then I slowly build up the layers, sometimes stacking 150 layers of minor shadow
+                    and glow adjustments to get that perfect fluorescent reflection."
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-dialog form-dialog"
+            style="flex-direction: column; max-width: 400px; animation: slideIn 0.3s forwards;">
+            <a href="#" class="close-btn" title="Close">&times;</a>
+            <h3 style="margin-bottom: 20px;">User Login</h3>
+            <form style="display: flex; flex-direction: column; gap: 15px; width: 100%;">
+                <input type="text" placeholder="Full Name" required
+                    style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                <input type="tel" placeholder="Phone Number" required
+                    style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                <input type="email" placeholder="Email Address" required
+                    style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                <button type="button" onclick="alert('Login Successful!'); window.location.hash='';"
+                    style="padding: 10px; background-color: var(--pastel-pink); color: var(--text-dark); border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold;">Login
+                    / Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-dialog form-dialog"
+            style="flex-direction: column; max-width: 500px; animation: slideIn 0.3s forwards;">
+            <a href="#" class="close-btn" title="Close">&times;</a>
+            <h3 style="margin-bottom: 20px;">Your Cart</h3>
+            <div id="cart-items"
+                style="width: 100%; display: flex; flex-direction: column; gap: 15px; max-height: 50vh; overflow-y: auto;">
+                <p style="text-align: center; color: var(--text-dark);">Your cart is currently empty.</p>
+            </div>
+            <div
+                style="width: 100%; border-top: 1px solid #eee; margin-top: 20px; padding-top: 15px; display: flex; justify-content: space-between; font-weight: bold; font-size: 18px;">
+                <span>Total:</span>
+                <span id="cart-total">₹ 0</span>
+            </div>
+            <button onclick="alert('Checkout integration coming soon...'); window.location.hash='';"
+                style="width: 100%; padding: 12px; margin-top: 15px; background-color: var(--pastel-blue); color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold;">Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('artCart')) || [];
+        updateCart(); // Initial rendering
+
+        function addToCart(title, priceStr, event) {
+            if (event) event.preventDefault();
+            let price = parseInt(priceStr.replace(/[^0-9]/g, ''));
+
+            let imageUrl = '';
+            if (event && event.target) {
+                const cardEl = event.target.closest('.art-card');
+                if (cardEl) {
+                    const imgEl = cardEl.querySelector('img');
+                    if (imgEl) imageUrl = imgEl.src;
+                }
+            }
+
+            cart.push({ title, price, imageUrl });
+            localStorage.setItem('artCart', JSON.stringify(cart));
+            updateCart();
+
+            const cartBtn = document.getElementById('cart-count');
+            if (cartBtn) {
+                cartBtn.classList.remove('pop-anim');
+                void cartBtn.offsetWidth;
+                cartBtn.classList.add('pop-anim');
+            }
+
+            if (event && event.target) {
+                const btn = event.target;
+                const originalText = btn.innerText;
+                btn.innerText = 'Added!';
+                btn.style.backgroundColor = '#27ae60';
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.backgroundColor = '';
+                }, 1000);
+            }
+        }
+
+        function updateCart() {
+            const countEl = document.getElementById('cart-count');
+            if (countEl) countEl.innerText = cart.length;
+
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            if (!cartItemsContainer || !cartTotal) return;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align: center; color: var(--text-dark);">Your cart is currently empty.</p>';
+                cartTotal.innerText = '₹ 0';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const imgTag = item.imageUrl ? `<img src="${item.imageUrl}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px; border: 1px solid #eee;">` : '';
+                html += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f0f0f0; padding-bottom: 10px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            ${imgTag}
+                            <span style="font-weight: 500;">${item.title}</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span style="font-weight: bold;">₹ ${item.price.toLocaleString('en-IN')}</span>
+                            <button onclick="removeFromCart(${index})" style="background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 18px;" title="Remove item">&times;</button>
+                        </div>
+                    </div>
+                `;
+                total += item.price;
+            });
+
+            cartItemsContainer.innerHTML = html;
+            cartTotal.innerText = '₹ ' + total.toLocaleString('en-IN');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('artCart', JSON.stringify(cart));
+            updateCart();
+        }
+    </script>
+</body>
+
+</html>

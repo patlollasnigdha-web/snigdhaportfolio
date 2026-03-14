@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Callback Example</title>
+</head>
+<body>
+    <script>
+      let greet = function(name, callback){
+        console.log(name);
+        callback();
+      }
+
+      let sayhai = () => {a
+        console.log("Hai! Good Morning");
+      }
+
+      greet("snigdha", sayhai);
+      
+      let saybye = () => {
+        console.log("Bye! Good Night");
+      }
+
+      greet("sharanya", saybye); 
+    </script>
+</body>
+</html>
